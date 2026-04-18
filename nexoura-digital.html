@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexoura Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#B8962E;--g2:#D4AF50;--g3:#7A6020;--b:#06060A;--b2:#0E0E14;--b3:#161620;--t:#EDE8DC;--t2:#9A9690;--t3:#5A5650;--ff:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--b);color:var(--t);font-family:var(--fb);font-weight:300;overflow-x:hidden;font-size:14px}
+
+nav{position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:52px;background:rgba(6,6,10,0.97);border-bottom:1px solid rgba(184,150,46,0.15);backdrop-filter:blur(8px)}
+.logo{font-family:var(--ff);font-size:1.2rem;font-weight:300;letter-spacing:0.14em;color:var(--g);text-transform:uppercase}.logo em{font-style:italic;color:var(--t)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--t2);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--g)}
+.nav-btn{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--b);background:var(--g);padding:0.4rem 1.1rem;text-decoration:none;font-weight:500;transition:background 0.2s}
+.nav-btn:hover{background:var(--g2)}
+
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3rem;padding:3rem 3rem;border-bottom:1px solid rgba(184,150,46,0.1)}
+.eyebrow{display:flex;align-items:center;gap:0.6rem;font-size:0.56rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--g);margin-bottom:1rem}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--g);opacity:0.6}
+h1{font-family:var(--ff);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:300;line-height:1.06;letter-spacing:0.01em;margin-bottom:1rem}
+h1 em{font-style:italic;color:var(--g)}
+.hero-sub{font-size:0.7rem;letter-spacing:0.06em;line-height:1.85;color:var(--t2);max-width:420px;margin-bottom:1.8rem}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap}
+.btn-gold{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--b);background:var(--g);padding:0.65rem 1.8rem;text-decoration:none;font-weight:500;transition:background 0.2s}
+.btn-gold:hover{background:var(--g2)}
+.btn-outline{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--t);border:1px solid rgba(237,232,220,0.18);padding:0.65rem 1.8rem;text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.btn-outline:hover{border-color:var(--g);color:var(--g)}
+.hero-stats{display:flex;flex-direction:column;gap:1px;flex-shrink:0}
+.stat-box{background:var(--b3);border:1px solid rgba(184,150,46,0.12);padding:1rem 1.4rem;text-align:center;min-width:100px}
+.stat-num{font-family:var(--ff);font-size:2rem;font-weight:300;color:var(--g);line-height:1}
+.stat-lbl{font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--t3);margin-top:0.25rem}
+
+.ticker{overflow:hidden;border-bottom:1px solid rgba(184,150,46,0.1);background:var(--b2);padding:0.5rem 0}
+.ticker-inner{display:flex;gap:2.5rem;animation:tick 18s linear infinite;white-space:nowrap}
+.tick-item{font-size:0.55rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--g3);flex-shrink:0}
+.tick-sep{color:var(--g);opacity:0.35}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.section{padding:3.5rem 3rem}
+.section.alt{background:var(--b2)}
+.sec-label{display:flex;align-items:center;gap:0.6rem;font-size:0.55rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--g);margin-bottom:0.7rem}
+.sec-label::before{content:'';width:18px;height:1px;background:var(--g)}
+h2{font-family:var(--ff);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:300;line-height:1.1;margin-bottom:0.8rem}
+h2 em{font-style:italic;color:var(--g)}
+.sec-body{font-size:0.7rem;line-height:1.85;color:var(--t2);max-width:440px}
+
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(184,150,46,0.1);border:1px solid rgba(184,150,46,0.1);margin-top:2rem}
+.svc-card{background:var(--b2);padding:2.5rem 2.2rem;transition:background 0.3s;position:relative;overflow:hidden}
+.svc-card:hover{background:var(--b3)}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--g);transition:width 0.4s}
+.svc-card:hover::after{width:100%}
+.svc-price-tag{display:inline-block;font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--g);border:1px solid rgba(184,150,46,0.3);padding:0.25rem 0.7rem;margin-bottom:1.2rem}
+.svc-title{font-family:var(--ff);font-size:1.8rem;font-weight:300;color:var(--t);margin-bottom:0.5rem}
+.svc-title em{font-style:italic;color:var(--g)}
+.svc-price{font-family:var(--ff);font-size:2.8rem;font-weight:300;color:var(--g);line-height:1;margin-bottom:0.3rem}
+.svc-price span{font-size:1rem;color:var(--t3)}
+.svc-desc{font-size:0.67rem;line-height:1.9;color:var(--t2);margin-bottom:1.5rem}
+.svc-features{display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.8rem}
+.svc-feat{display:flex;align-items:center;gap:0.55rem;font-size:0.64rem;color:var(--t2)}
+.svc-feat::before{content:'';width:4px;height:4px;background:var(--g);flex-shrink:0}
+.svc-cta{display:inline-block;font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--b);background:var(--g);padding:0.6rem 1.6rem;text-decoration:none;font-weight:500;transition:background 0.2s}
+.svc-cta:hover{background:var(--g2)}
+
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;margin-top:2rem}
+.pillars{display:flex;flex-direction:column}
+.pillar{display:grid;grid-template-columns:1.8rem 1fr;gap:0.8rem;padding:1rem 0;border-bottom:1px solid rgba(184,150,46,0.08)}
+.pillar:first-child{border-top:1px solid rgba(184,150,46,0.08)}
+.pillar-n{font-family:var(--ff);font-size:0.85rem;color:var(--g);opacity:0.5;padding-top:2px}
+.pillar-t{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--t);margin-bottom:0.25rem;font-weight:500}
+.pillar-d{font-size:0.65rem;line-height:1.8;color:var(--t2)}
+.stats-col{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(184,150,46,0.1);border:1px solid rgba(184,150,46,0.1)}
+.stats-box{background:var(--b2);padding:1.6rem 1.2rem;text-align:center}
+.stats-big{font-family:var(--ff);font-size:2.6rem;font-weight:300;color:var(--g);line-height:1;margin-bottom:0.25rem}
+.stats-lbl{font-size:0.54rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--t3)}
+
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(184,150,46,0.08);border:1px solid rgba(184,150,46,0.08);margin-top:2rem}
+.p-step{background:var(--b2);padding:1.6rem 1.4rem}
+.p-num{font-family:var(--ff);font-size:2rem;font-weight:300;color:rgba(184,150,46,0.15);line-height:1;margin-bottom:0.6rem}
+.p-title{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--t);margin-bottom:0.4rem;font-weight:500}
+.p-desc{font-size:0.63rem;line-height:1.8;color:var(--t2)}
+
+.booking-wrapper{display:grid;grid-template-columns:1fr 1.4fr;border:1px solid rgba(184,150,46,0.12);margin-top:2rem}
+.booking-left{padding:2rem 1.8rem;background:var(--b3);border-right:1px solid rgba(184,150,46,0.1)}
+.booking-left h3{font-family:var(--ff);font-size:1.6rem;font-weight:300;margin-bottom:0.4rem}
+.booking-left h3 em{font-style:italic;color:var(--g)}
+.booking-left p{font-size:0.66rem;line-height:1.85;color:var(--t2);margin-bottom:1.2rem}
+.booking-perks{display:flex;flex-direction:column;gap:0.5rem}
+.perk{display:flex;align-items:center;gap:0.55rem;font-size:0.63rem;color:var(--t2)}
+.perk::before{content:'';width:4px;height:4px;background:var(--g);flex-shrink:0}
+.booking-form{padding:2rem 1.8rem;background:var(--b2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-bottom:0.7rem}
+.form-full{margin-bottom:0.7rem}
+label{font-size:0.54rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--g);display:block;margin-bottom:0.28rem}
+input,select,textarea{width:100%;background:var(--b3);border:1px solid rgba(184,150,46,0.14);color:var(--t);font-family:var(--fb);font-size:0.68rem;padding:0.58rem 0.8rem;outline:none;transition:border-color 0.2s;appearance:none;-webkit-appearance:none}
+input::placeholder,textarea::placeholder{color:var(--t3)}
+input:focus,select:focus,textarea:focus{border-color:rgba(184,150,46,0.45)}
+textarea{resize:vertical;min-height:72px}
+select option{background:var(--b3)}
+.submit-btn{width:100%;background:var(--g);color:var(--b);border:none;font-family:var(--fb);font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;padding:0.8rem;cursor:pointer;transition:background 0.2s;margin-top:0.3rem}
+.submit-btn:hover{background:var(--g2)}
+.form-note{font-size:0.54rem;color:var(--t3);text-align:center;margin-top:0.5rem;letter-spacing:0.04em}
+#form-success{display:none;text-align:center;padding:2.5rem 1rem}
+#form-success .check{width:36px;height:36px;border:1px solid var(--g);display:flex;align-items:center;justify-content:center;margin:0 auto 0.8rem;font-size:1rem;color:var(--g)}
+#form-success h4{font-family:var(--ff);font-size:1.5rem;font-weight:300;margin-bottom:0.4rem}
+#form-success h4 em{font-style:italic;color:var(--g)}
+#form-success p{font-size:0.66rem;color:var(--t2);line-height:1.85}
+
+.testimonial-band{background:var(--b3);border-top:1px solid rgba(184,150,46,0.1);border-bottom:1px solid rgba(184,150,46,0.1);padding:2.8rem 3rem;text-align:center}
+.quote{font-family:var(--ff);font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:300;font-style:italic;line-height:1.5;color:var(--t);max-width:640px;margin:0 auto 1rem}
+.q-author{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--g);margin-bottom:0.2rem}
+.q-role{font-size:0.56rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--t3)}
+
+footer{background:var(--b);border-top:1px solid rgba(184,150,46,0.1);padding:2.5rem 3rem 1.2rem}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2rem}
+.foot-brand-name{font-family:var(--ff);font-size:1rem;letter-spacing:0.14em;color:var(--g);text-transform:uppercase;display:block;margin-bottom:0.7rem}.foot-brand-name em{font-style:italic;color:var(--t)}
+.foot-desc{font-size:0.62rem;line-height:1.8;color:var(--t3);max-width:220px}
+.foot-col-title{font-size:0.53rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--g);margin-bottom:0.8rem}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.foot-links a{font-size:0.62rem;color:var(--t3);text-decoration:none;transition:color 0.2s}
+.foot-links a:hover{color:var(--g)}
+.foot-bot{border-top:1px solid rgba(184,150,46,0.07);padding-top:1rem;display:flex;justify-content:space-between}
+.foot-copy{font-size:0.54rem;letter-spacing:0.08em;color:var(--t3);opacity:0.45}
+.foot-tag{font-size:0.54rem;letter-spacing:0.16em;color:var(--g3);text-transform:uppercase;opacity:0.45}
+
+.fade{opacity:0;transform:translateY(12px);transition:opacity 0.55s ease,transform 0.55s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.08s}.d2{transition-delay:0.16s}.d3{transition-delay:0.24s}.d4{transition-delay:0.32s}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nexoura <em>Digital</em></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#booking">Book a Call</a></li>
+  </ul>
+  <a href="#booking" class="nav-btn">Get Started</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Web Design &amp; AI Receptionist Agency</div>
+    <h1>Digital Presence<br>Built for the <em>Elite</em></h1>
+    <p class="hero-sub">Bespoke websites and intelligent AI receptionists for luxury brands who refuse to compromise.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-gold">Book a Discovery Call</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><div class="stat-num">98%</div><div class="stat-lbl">Retention</div></div>
+    <div class="stat-box"><div class="stat-num">24/7</div><div class="stat-lbl">AI Coverage</div></div>
+    <div class="stat-box"><div class="stat-num">3×</div><div class="stat-lbl">Avg. Leads</div></div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="tick-item">Luxury Web Design</span><span class="tick-sep"> · </span>
+    <span class="tick-item">AI Receptionist</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Always-On Client Intake</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Bespoke Development</span><span class="tick-sep"> · </span>
+    <span class="tick-item">White-Glove Service</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Conversion Optimised</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Luxury Web Design</span><span class="tick-sep"> · </span>
+    <span class="tick-item">AI Receptionist</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Always-On Client Intake</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Bespoke Development</span><span class="tick-sep"> · </span>
+    <span class="tick-item">White-Glove Service</span><span class="tick-sep"> · </span>
+    <span class="tick-item">Conversion Optimised</span><span class="tick-sep"> · </span>
+  </div>
+</div>
+
+<section class="section alt" id="services">
+  <div class="fade"><div class="sec-label">Our Services</div>
+  <h2>Two Services. <em>Zero Compromise.</em></h2>
+  <p class="sec-body">We specialise in exactly two things — and we do both at the highest level.</p></div>
+  <div class="svc-grid">
+    <div class="svc-card fade d1">
+      <div class="svc-price-tag">Starting at $1,000</div>
+      <div class="svc-title">Luxury <em>Web Design</em></div>
+      <div class="svc-price">$1,000<span> – $2,000</span></div>
+      <p class="svc-desc">A bespoke, conversion-focused website built to position your brand at the top of its market. Every pixel is intentional, every interaction refined.</p>
+      <div class="svc-features">
+        <div class="svc-feat">Custom design — no templates</div>
+        <div class="svc-feat">Mobile-first, lightning fast</div>
+        <div class="svc-feat">SEO foundation built in</div>
+        <div class="svc-feat">Delivered in 14 days</div>
+        <div class="svc-feat">2 rounds of revisions included</div>
+      </div>
+      <a href="#booking" class="svc-cta">Book a Call</a>
+    </div>
+    <div class="svc-card fade d2">
+      <div class="svc-price-tag">Starting at $4,000</div>
+      <div class="svc-title">AI <em>Receptionist</em></div>
+      <div class="svc-price">$4,000<span> – $5,000</span></div>
+      <p class="svc-desc">An intelligent, always-on AI that greets, qualifies, and books your clients — with the same warmth and precision as your best team member.</p>
+      <div class="svc-features">
+        <div class="svc-feat">24/7 client intake &amp; booking</div>
+        <div class="svc-feat">Trained on your brand voice</div>
+        <div class="svc-feat">CRM &amp; calendar integration</div>
+        <div class="svc-feat">Lead qualification built in</div>
+        <div class="svc-feat">Full setup &amp; onboarding included</div>
+      </div>
+      <a href="#booking" class="svc-cta">Book a Call</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="sec-label fade">Why Nexoura</div>
+  <h2 class="fade d1">Prestige, Precision, <em>Performance</em></h2>
+  <div class="why-grid">
+    <div class="pillars fade d1">
+      <div class="pillar"><div class="pillar-n">I</div><div><div class="pillar-t">Exclusively High-End</div><p class="pillar-d">We work with a selective portfolio of clients who understand that exceptional outcomes require exceptional investment.</p></div></div>
+      <div class="pillar"><div class="pillar-n">II</div><div><div class="pillar-t">AI-First Thinking</div><p class="pillar-d">Intelligent automation built into every engagement so your business runs at peak efficiency around the clock.</p></div></div>
+      <div class="pillar"><div class="pillar-n">III</div><div><div class="pillar-t">White-Glove Delivery</div><p class="pillar-d">A dedicated account director, clear timelines, and a quality bar that makes every project exceed expectation.</p></div></div>
+      <div class="pillar"><div class="pillar-n">IV</div><div><div class="pillar-t">Results-Driven</div><p class="pillar-d">We measure success by your pipeline growth and conversion rate — not vanity metrics.</p></div></div>
+    </div>
+    <div class="stats-col fade d2">
+      <div class="stats-box"><div class="stats-big">98%</div><div class="stats-lbl">Client Retention</div></div>
+      <div class="stats-box"><div class="stats-big">3×</div><div class="stats-lbl">Lead Growth</div></div>
+      <div class="stats-box"><div class="stats-big">24/7</div><div class="stats-lbl">AI Always On</div></div>
+      <div class="stats-box"><div class="stats-big">14d</div><div class="stats-lbl">Avg. Launch</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial-band fade">
+  <p class="quote">"Nexoura transformed how our clients perceive us. The website is stunning and the AI receptionist books consultations while we sleep."</p>
+  <div class="q-author">Alexandra Whitmore</div>
+  <div class="q-role">Founder, Whitmore Estate Agency</div>
+</div>
+
+<section class="section alt" id="process">
+  <div class="fade"><div class="sec-label">Our Process</div>
+  <h2>From Vision <em>to Reality</em></h2></div>
+  <div class="process-row">
+    <div class="p-step fade d1"><div class="p-num">01</div><div class="p-title">Discovery</div><p class="p-desc">Deep-dive consultation to understand your brand, audience, and the gap you need to close.</p></div>
+    <div class="p-step fade d2"><div class="p-num">02</div><div class="p-title">Strategy</div><p class="p-desc">We architect your complete digital strategy — every touchpoint and automation mapped out.</p></div>
+    <div class="p-step fade d3"><div class="p-num">03</div><div class="p-title">Creation</div><p class="p-desc">Our team crafts your bespoke experience with obsessive attention to every detail.</p></div>
+    <div class="p-step fade d4"><div class="p-num">04</div><div class="p-title">Launch &amp; Scale</div><p class="p-desc">Precision deployment, then ongoing refinement and growth support each month.</p></div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="fade"><div class="sec-label">Book a Call</div>
+  <h2>Start Your <em>Project</em></h2></div>
+  <div class="booking-wrapper fade d1">
+    <div class="booking-left">
+      <h3>Let's Build<br><em>Something Remarkable</em></h3>
+      <p>We take on a limited number of new clients each quarter. Book a free 30-minute discovery call and let's see if we're the right fit.</p>
+      <div class="booking-perks">
+        <div class="perk">Free 30-minute strategy consultation</div>
+        <div class="perk">No obligation, no hard sell</div>
+        <div class="perk">Dedicated account director from day one</div>
+        <div class="perk">Custom proposal within 48 hours</div>
+        <div class="perk">Onboarding within 5 business days</div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <div id="form-fields">
+        <div class="form-row">
+          <div><label>First Name</label><input type="text" placeholder="James"></div>
+          <div><label>Last Name</label><input type="text" placeholder="Whitmore"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Email</label><input type="email" placeholder="james@brand.com"></div>
+          <div><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+        </div>
+        <div class="form-full"><label>Business Name</label><input type="text" placeholder="Your company"></div>
+        <div class="form-row">
+          <div><label>Service</label>
+            <select><option value="">Select a service</option><option>Luxury Web Design ($1,000–$2,000)</option><option>AI Receptionist ($4,000–$5,000)</option><option>Both Services</option></select>
+          </div>
+          <div><label>Budget</label>
+            <select><option value="">Select budget</option><option>$1,000 – $2,000 (Web Design)</option><option>$4,000 – $5,000 (AI Receptionist)</option><option>$5,000+ (Both)</option></select>
+          </div>
+        </div>
+        <div class="form-full"><label>Tell Us About Your Project</label><textarea placeholder="Brief overview of your business and what you're looking to achieve..."></textarea></div>
+        <button class="submit-btn" id="submit-btn">Request Discovery Call</button>
+        <p class="form-note">We respond to all enquiries within 24 hours.</p>
+      </div>
+      <div id="form-success">
+        <div class="check">&#10003;</div>
+        <h4>Thank you — <em>we'll be in touch</em></h4>
+        <p>Your enquiry has been received. A member of our team will contact you within 24 hours to confirm your discovery call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-top">
+    <div>
+      <span class="foot-brand-name">Nexoura <em>Digital</em></span>
+      <p class="foot-desc">Web design and AI receptionist agency for luxury brands who refuse to compromise.</p>
+    </div>
+    <div><div class="foot-col-title">Services</div>
+      <ul class="foot-links"><li><a href="#services">Web Design</a></li><li><a href="#services">AI Receptionist</a></li><li><a href="#booking">Pricing</a></li></ul>
+    </div>
+    <div><div class="foot-col-title">Company</div>
+      <ul class="foot-links"><li><a href="#why">About</a></li><li><a href="#process">Process</a></li><li><a href="#booking">Case Studies</a></li></ul>
+    </div>
+    <div><div class="foot-col-title">Contact</div>
+      <ul class="foot-links"><li><a href="#">hello@nexoura.co</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#booking">Book a Call</a></li></ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span class="foot-copy">&copy; 2026 Nexoura Digital. All rights reserved.</span>
+    <span class="foot-tag">Crafted for the exceptional</span>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')})},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+document.getElementById('submit-btn').addEventListener('click',()=>{
+  document.getElementById('form-fields').style.display='none';
+  document.getElementById('form-success').style.display='block';
+});
+</script>
+</body>
+</html>
